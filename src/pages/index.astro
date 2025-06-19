@@ -1,11 +1,62 @@
 ---
-import Welcome from '../components/Welcome.astro';
+import { getPageInfo, getLatestPosts } from '@/lib/wp';
 import Layout from '../layouts/Layout.astro';
+import FeaturedArticle from '../components/FeaturedArticle.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import CategoryList from '../components/CategoryList.astro';
+import WeatherCard from '../components/react/WeatherCard.tsx';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const { title, content } = await getPageInfo("spng-media")
+const posts = await getLatestPosts({perPage: 8})
+const featured = posts[0];
+const mainNews = posts.slice(1, 4);
+const moreNews = posts.slice(4);
+
+const banners = [
+  { img: '/placeholder.svg', alt: 'Banner Podcast', url: '/episodios', text: 'Escucha nuestro Podcast' },
+  { img: '/placeholder.svg', alt: 'Publicidad', url: '#', text: 'Publicidad' },
+];
 ---
-
 <Layout>
-	<Welcome />
+  <section class="container mx-auto px-4 py-6 grid lg:grid-cols-3 gap-8">
+    <!-- Noticia destacada -->
+    <div class="lg:col-span-2 space-y-8">
+      <FeaturedArticle article={featured} />
+      <div class="grid md:grid-cols-3 gap-6">
+        {mainNews.map((article: any) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+      <h2 class="text-2xl font-bold mt-8 mb-4">Más Noticias</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        {moreNews.map((article: any) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    </div>
+    <!-- Sidebar -->
+    <aside class="space-y-8">
+      <!-- WeatherCard arriba de categorías -->
+      <div class="border rounded-lg p-4 bg-white shadow">
+        <WeatherCard client:load />
+      </div>
+      <div class="border rounded-lg p-4 bg-white shadow">
+        <h3 class="font-bold text-lg mb-2 text-primary">Categorías</h3>
+        <CategoryList />
+      </div>
+      {banners.map(banner => (
+        <a href={banner.url} class="block rounded-lg overflow-hidden shadow border bg-gray-50 hover:shadow-lg transition">
+          <img src={banner.img} alt={banner.alt} class="w-full h-28 object-cover" />
+          <div class="p-2 text-center font-semibold text-sm">{banner.text}</div>
+        </a>
+      ))}
+      <div class="border rounded-lg p-4 bg-white shadow">
+        <h3 class="font-bold text-lg mb-2 text-primary">Newsletter</h3>
+        <form class="space-y-2">
+          <input type="email" placeholder="tu@email.com" class="w-full px-3 py-2 bg-gray-100 border border-gray-300 rounded-md text-black placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-primary" />
+          <button type="submit" class="w-full bg-primary text-black hover:bg-opacity-90 font-semibold py-2 rounded-md">Suscribirse</button>
+        </form>
+      </div>
+    </aside>
+  </section>
 </Layout>

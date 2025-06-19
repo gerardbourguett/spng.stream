@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+
+const { article } = Astro.props;
+
+function getCategoryColor(category: any) {
+  switch (category) {
+    case 'Política':
+    case 'Politics':
+      return 'bg-red-600 text-white';
+    case 'Tecnología':
+    case 'Technology':
+      return 'bg-blue-600 text-white';
+    case 'Deportes':
+    case 'Sports':
+      return 'bg-orange-500 text-white';
+    case 'Salud':
+    case 'Health':
+      return 'bg-green-600 text-white';
+    case 'Internacional':
+    case 'International':
+      return 'bg-purple-600 text-white';
+    case 'No Somos Nadas':
+      return 'bg-primary text-black';
+    default:
+      return 'bg-gray-300 text-black';
+  }
+}
+---
+<article class="group rounded-xl overflow-hidden shadow transition-transform duration-300 hover:scale-105 hover:shadow-2xl bg-white flex flex-col">
+  <a href={`/article/${article.slug}`} class="block">
+    <Image 
+      src={article.image || "/placeholder.svg"} 
+      alt={article.title}
+      width={600}
+      height={400}
+      class="aspect-video w-full object-cover"
+    />
+  </a>
+  <div class="p-4 flex flex-col flex-1">
+    <div class="flex items-center gap-2 mb-2">
+      <span class={`px-2 py-0.5 rounded-full text-xs font-semibold ${getCategoryColor(article.category)}`}>{article.category}</span>
+      <span class="text-muted-foreground text-xs">•</span>
+      <time datetime={article.date} class="text-muted-foreground text-xs">{new Date(article.date).toLocaleDateString()}</time>
+    </div>
+    <h3 class="text-lg font-bold leading-tight mb-1 flex-1">
+      <a href={`/article/${article.slug}`} class="hover:underline">
+        {article.title}
+      </a>
+    </h3>
+    <p class="text-muted-foreground text-sm line-clamp-2 mb-2 flex-1">
+      {article.excerpt}
+    </p>
+    <div class="text-xs text-gray-500 mt-auto">
+      <span>Por {article.author}</span>
+    </div>
+  </div>
+</article>

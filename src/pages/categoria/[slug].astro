@@ -1,0 +1,53 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { getPostsByCategorySlug } from '../../lib/wp';
+import ArticleCard from '../../components/ArticleCard.astro';
+
+// Obtener todos los slugs de categorías principales (las del header)
+export async function getStaticPaths() {
+  const slugs = [
+    "calendario-electoral",
+    "tecnologia",
+    "nacional",
+    "internacional",
+    "deportes",
+    "no-somos-nadas"
+  ];
+  return slugs.map(slug => ({ params: { slug } }));
+}
+
+const slug = (Astro.params?.slug ?? '') as string;
+const page = parseInt(Astro.url.searchParams.get('page') ?? '1', 10);
+const { categoryName, posts, totalPages } = await getPostsByCategorySlug(slug, page);
+---
+<Layout>
+  <section class="container mx-auto px-4 py-8">
+    <div class="flex flex-col md:flex-row md:items-end md:justify-between mb-8 gap-4">
+      <div>
+        <h1 class="text-3xl md:text-4xl font-bold text-primary mb-2">{categoryName}</h1>
+        <p class="text-gray-600 text-sm">Explora las noticias más recientes de la categoría <span class="font-semibold text-primary">{categoryName}</span>.</p>
+      </div>
+      <div class="text-sm text-gray-500 font-semibold bg-primary/10 px-4 py-2 rounded-lg shadow">
+        Página {page} de {totalPages}
+      </div>
+    </div>
+    {posts.length > 0 ? (
+      <div class="grid md:grid-cols-3 gap-6">
+        {posts.map((article: any) => (
+          <ArticleCard article={article} />
+        ))}
+      </div>
+    ) : (
+      <div class="text-center text-gray-500 py-16">No hay artículos en esta categoría.</div>
+    )}
+    {totalPages > 1 && (
+      <div class="flex justify-center gap-2 mt-12">
+        <a href={`?page=${page - 1}`} class={`px-4 py-2 rounded-md font-semibold ${page === 1 ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-primary text-black hover:bg-primary/80'}`} tabindex={page === 1 ? -1 : 0} aria-disabled={page === 1}>Anterior</a>
+        {[...Array(totalPages)].map((_, i) => (
+          <a href={`?page=${i + 1}`} class={`px-3 py-2 rounded-md font-semibold ${page === i + 1 ? 'bg-primary text-black' : 'bg-gray-100 text-gray-700 hover:bg-primary/10'}`}>{i + 1}</a>
+        ))}
+        <a href={`?page=${page + 1}`} class={`px-4 py-2 rounded-md font-semibold ${page === totalPages ? 'bg-gray-200 text-gray-400 cursor-not-allowed' : 'bg-primary text-black hover:bg-primary/80'}`} tabindex={page === totalPages ? -1 : 0} aria-disabled={page === totalPages}>Siguiente</a>
+      </div>
+    )}
+  </section>
+</Layout> 

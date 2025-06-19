@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+
+// Get the search query from URL parameters
+const query = Astro.url.searchParams.get('q') || '';
+
+// In a real app, you would search your CMS or database
+// For this example, we'll use mock data
+const allArticles = [
+  {
+    id: 1,
+    title: "Global Climate Summit Reaches Historic Agreement",
+    excerpt: "World leaders have reached a landmark agreement to reduce carbon emissions by 50% by 2030.",
+    image: "/placeholder.svg?height=400&width=600",
+    category: "Politics",
+    date: "2023-05-15",
+    author: "Jane Smith"
+  },
+  {
+    id: 2,
+    title: "Tech Giant Unveils Revolutionary AI Assistant",
+    excerpt: "The new AI system can understand and respond to complex queries with human-like accuracy.",
+    image: "/placeholder.svg?height=400&width=600",
+    category: "Technology",
+    date: "2023-05-14",
+    author: "John Doe"
+  },
+  {
+    id: 3,
+    title: "Stock Markets Hit All-Time High Amid Economic Recovery",
+    excerpt: "Global markets surge as economic indicators show strong recovery post-pandemic.",
+    image: "/placeholder.svg?height=400&width=600",
+    category: "Business",
+    date: "2023-05-13",
+    author: "Robert Johnson"
+  },
+  // More articles...
+];
+
+// Simple search function (in a real app, this would be more sophisticated)
+const searchResults = query 
+  ? allArticles.filter(article => 
+      article.title.toLowerCase().includes(query.toLowerCase()) || 
+      article.excerpt.toLowerCase().includes(query.toLowerCase()) ||
+      article.category.toLowerCase().includes(query.toLowerCase())
+    )
+  : [];
+---
+
+<Layout title={`Search: ${query}`}>
+  <header class="mb-12">
+    <h1 class="text-3xl md:text-4xl font-bold">Search Results</h1>
+    <p class="mt-2 text-muted-foreground">
+      {searchResults.length} results found for "{query}"
+    </p>
+  </header>
+
+  {searchResults.length > 0 ? (
+    <div class="grid gap-8 sm:grid-cols-2 md:grid-cols-3">
+      {searchResults.map(article => (
+        <ArticleCard article={article} />
+      ))}
+    </div>
+  ) : (
+    <div class="text-center py-12">
+      <h2 class="text-2xl font-bold mb-2">No results found</h2>
+      <p class="text-muted-foreground mb-6">
+        We couldn't find any articles matching your search query.
+      </p>
+      <a href="/" class="inline-flex items-center justify-center whitespace-nowrap rounded-md bg-lime-500 px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-lime-600">
+        Back to Home
+      </a>
+    </div>
+  )}
+</Layout>
