@@ -3,15 +3,17 @@ const categories = [
   { name: "Nacional", count: 45, color: "bg-lime-600 text-white" },
   { name: "Internacional", count: 10, color: "bg-purple-600 text-white" },
   { name: "Deportes", count: 20, color: "bg-orange-500 text-white" },
-  { name: "No Somos Nadas", count: 7, color: "bg-primary text-black" },
-  { name: "Tecnología", count: 18, color: "bg-blue-600 text-white" },
+  { name: "No Somos Nada", count: 7, color: "bg-primary text-black" },
+  { name: "Calendario Electoral", count: 18, color: "bg-blue-600 text-white" },
+  { name: "Opinion", count: 18, color:  "bg-orange-600 text-white" },
+  
 ];
 ---
 
 <ul class="space-y-2">
   {categories.map(category => (
     <li>
-      <a href={`/categories/${category.name.toLowerCase().replace(/\s+/g, '-')}`} class={`flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-colors shadow-sm border border-transparent hover:scale-105 hover:shadow-md hover:border-primary ${category.color}`}>
+      <a href={`/categoria/${category.name.toLowerCase().replace(/\s+/g, '-')}`} class={`flex items-center justify-between px-3 py-2 rounded-lg font-medium transition-colors shadow-sm border border-transparent hover:scale-105 hover:shadow-md hover:border-primary ${category.color}`}>
         <span>{category.name}</span>
         <span class="text-xs font-bold">{category.count}</span>
       </a>

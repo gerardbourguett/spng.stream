@@ -8,9 +8,6 @@ function getCategoryColor(category: any) {
     case 'Política':
     case 'Politics':
       return 'bg-red-600 text-white';
-    case 'Tecnología':
-    case 'Technology':
-      return 'bg-blue-600 text-white';
     case 'Deportes':
     case 'Sports':
       return 'bg-orange-500 text-white';
@@ -20,8 +17,11 @@ function getCategoryColor(category: any) {
     case 'Internacional':
     case 'International':
       return 'bg-purple-600 text-white';
-    case 'No Somos Nadas':
+    case 'No Somos Nada':
       return 'bg-primary text-black';
+    case 'Opinión':
+    case 'Opinion':
+      return 'bg-orange-600 text-white';
     default:
       return 'bg-gray-300 text-black';
   }
@@ -48,9 +48,9 @@ function getCategoryColor(category: any) {
         {article.title}
       </a>
     </h3>
-    <p class="text-muted-foreground text-sm line-clamp-2 mb-2 flex-1">
-      {article.excerpt}
-    </p>
+    <div class="text-muted-foreground text-sm line-clamp-2 mb-2 flex-1">
+      <div set:html={article.excerpt} />
+    </div>
     <div class="text-xs text-gray-500 mt-auto">
       <span>Por {article.author}</span>
     </div>

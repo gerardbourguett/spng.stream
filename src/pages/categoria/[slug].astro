@@ -7,11 +7,11 @@ import ArticleCard from '../../components/ArticleCard.astro';
 export async function getStaticPaths() {
   const slugs = [
     "calendario-electoral",
-    "tecnologia",
     "nacional",
     "internacional",
     "deportes",
-    "no-somos-nadas"
+    "no-somos-nada",
+    "opinion"
   ];
   return slugs.map(slug => ({ params: { slug } }));
 }

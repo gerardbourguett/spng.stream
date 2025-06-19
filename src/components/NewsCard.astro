@@ -12,6 +12,7 @@ const {
   urgent = false,
   index = 0,
 } = Astro.props;
+console.log(excerpt);
 ---
 <div class={`border-2 rounded-lg overflow-hidden ${
     index === 0 ? "border-primary shadow-lg" : "border-gray-200"
@@ -31,7 +32,7 @@ const {
       <div class={`absolute top-3 right-3 text-white text-xs font-semibold px-2 py-1 rounded-md ${
           category === "Calendario Electoral" ? "bg-red-600" :
           category === "Nacional de Chile" ? "bg-blue-600" :
-          category === "No Somos Nadas" ? "bg-primary text-black" :
+          category === "No Somos Nada" ? "bg-primary text-black" :
           "bg-gray-600"
       }`}>
         {category}

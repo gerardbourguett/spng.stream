@@ -10,7 +10,12 @@ export async function getStaticPaths() {
   }));
 }
 
-const slug = (Astro.params?.slug ?? '') as string;
+interface Props {
+  params: { slug: string };
+}
+
+const { params } = Astro.props;
+const slug = params.slug;
 const article = await getArticleBySlug(slug);
 const allPosts = await getLatestPosts({ perPage: 20 });
 
@@ -39,7 +44,7 @@ function getCategoryColor(category: any) {
     case 'Internacional':
     case 'International':
       return 'bg-purple-600 text-white';
-    case 'No Somos Nadas':
+    case 'No Somos Nada':
       return 'bg-primary text-black';
     default:
       return 'bg-gray-300 text-black';
@@ -58,7 +63,7 @@ function getCategoryColor(category: any) {
     <div class="flex items-center gap-2 mb-6 text-sm text-gray-500">
       <span>Por {article.author}</span>
     </div>
-    <Image src={article.image || "/placeholder.svg"} alt={article.title} width={800} height={400} class="rounded-lg w-full mb-6 object-cover aspect-video" />
+    <Image src={article.image || "/placeholder.svg"} alt={article.title} width={400} height={200} class="rounded-lg w-full mb-6 object-cover aspect-video" />
     <div class="prose max-w-none text-lg text-gray-800" set:html={article.content} />
 
     <!-- Compartir -->

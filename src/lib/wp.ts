@@ -32,7 +32,6 @@ export const getLatestPosts = async ({perPage = 10}: {perPage?: number} = {}) =>
 
         // Autor (nombre)
         const author = post._embedded?.author?.[0]?.name || "Desconocido";
-        console.log(post);
         return {
             id: post.id,
             title: post.title.rendered,
