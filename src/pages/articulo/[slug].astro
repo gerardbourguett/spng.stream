@@ -1,0 +1,323 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import PodcastSection from '../../components/PodcastSection.astro';
+import { getPosts, getPostBySlug } from '../../lib/wp';
+
+export async function getStaticPaths() {
+  try {
+    // Obtener los posts reales de WordPress
+    const posts = await getPosts();
+    
+    if (posts && posts.length > 0) {
+      return posts.map((post: any) => ({
+        params: { slug: post.slug },
+        props: { post }
+      }));
+    }
+  } catch (error) {
+    console.log('Error obteniendo posts de WordPress:', error);
+  }
+  
+  // Si no hay posts de WordPress, devolver array vacío
+  // Esto significa que no habrá rutas estáticas hasta que WordPress esté configurado
+  return [];
+}
+
+// Obtener el slug de los parámetros y el post de los props
+const { slug } = Astro.params;
+const { post } = Astro.props;
+
+// Si no tenemos el post, mostrar página de error
+if (!post) {
+  return new Response(null, {
+    status: 404,
+    statusText: 'Post not found'
+  });
+}
+
+const currentPost: any = post;
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('es-ES', { 
+    weekday: 'long',
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+  });
+}
+
+// Función para obtener posts relacionados
+async function getRelatedPosts(currentPostId: number) {
+  try {
+    const allPosts = await getPosts();
+    // Filtrar el post actual y tomar los primeros 2
+    return allPosts.filter((p: any) => p.id !== currentPostId).slice(0, 2);
+  } catch (error) {
+    console.log('Error obteniendo posts relacionados:', error);
+    return [];
+  }
+}
+
+const relatedPosts = await getRelatedPosts(currentPost.id);
+---
+
+<Layout 
+  title={`${currentPost.title.rendered} - SPNG Media`}
+  description={currentPost.excerpt.rendered.replace(/<[^>]*>/g, '')}
+>
+  <Header />
+  
+  <main class="min-h-screen">
+    <!-- Breadcrumb -->
+    <div class="bg-gray-100 py-4">
+      <div class="container mx-auto px-4">
+        <nav class="flex text-sm">
+          <a href="/" class="text-gray-600 hover:text-lime">Inicio</a>
+          <span class="mx-2 text-gray-400">/</span>
+          <a href="/categoria/deportes" class="text-gray-600 hover:text-lime">Deportes</a>
+          <span class="mx-2 text-gray-400">/</span>
+          <span class="text-gray-900 font-medium">Artículo</span>
+        </nav>
+      </div>
+    </div>
+
+    <article class="py-12">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <!-- Header del Artículo -->
+          <header class="mb-8">
+            <div class="mb-4">
+              <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-medium">
+                Deportes
+              </span>
+            </div>
+            
+            <h1 class="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 mb-6 leading-tight">
+              {currentPost.title.rendered}
+            </h1>
+            
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-gray-200">
+              <div class="flex items-center space-x-4 text-gray-600">
+                <div class="flex items-center space-x-2">
+                  <div class="w-8 h-8 bg-lime rounded-full flex items-center justify-center">
+                    <span class="text-black font-semibold text-sm">S</span>
+                  </div>
+                  <span class="font-medium">SPNG Media</span>
+                </div>
+                <span>•</span>
+                <time datetime={currentPost.date}>
+                  {formatDate(currentPost.date)}
+                </time>
+              </div>
+              
+              <div class="flex items-center space-x-3">
+                <button class="flex items-center space-x-2 text-gray-600 hover:text-lime transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+                  </svg>
+                  <span>Me gusta</span>
+                </button>
+                
+                <button class="flex items-center space-x-2 text-gray-600 hover:text-lime transition-colors">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"></path>
+                  </svg>
+                  <span>Compartir</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Imagen Destacada -->
+          <div class="mb-8">
+            <img 
+              src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&h=400&fit=crop" 
+              alt={currentPost.title.rendered}
+              class="w-full h-64 md:h-96 object-cover rounded-lg shadow-lg"
+            >
+            <p class="text-sm text-gray-500 mt-2 text-center italic">
+              Imagen ilustrativa del RallyMobil Curicó 2025
+            </p>
+          </div>
+
+          <!-- Contenido del Artículo -->
+          <div class="prose prose-lg max-w-none">
+            <div 
+              class="text-gray-800 leading-relaxed"
+              set:html={currentPost.content.rendered}
+            />
+          </div>
+
+          <!-- Tags y Compartir -->
+          <div class="mt-12 pt-8 border-t border-gray-200">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <div class="flex flex-wrap gap-2">
+                <span class="text-gray-600 font-medium">Etiquetas:</span>
+                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Rally</span>
+                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Deportes</span>
+                <span class="bg-gray-100 text-gray-700 px-3 py-1 rounded-full text-sm">Automovilismo</span>
+              </div>
+              
+              <div class="flex items-center space-x-4">
+                <span class="text-gray-600 font-medium">Compartir:</span>
+                <a href="#" class="text-blue-600 hover:text-blue-800">Facebook</a>
+                <a href="#" class="text-blue-400 hover:text-blue-600">Twitter</a>
+                <a href="#" class="text-green-600 hover:text-green-800">WhatsApp</a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Comentarios -->
+          <div class="mt-12 pt-8 border-t border-gray-200">
+            <h3 class="text-2xl font-bold text-gray-900 mb-6">Comentarios</h3>
+            
+            <!-- Formulario de Comentarios -->
+            <form class="bg-gray-50 p-6 rounded-lg mb-8">
+              <h4 class="text-lg font-semibold text-gray-900 mb-4">Deja tu comentario</h4>
+              <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <input 
+                    type="text" 
+                    placeholder="Tu nombre"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime focus:border-transparent"
+                  >
+                  <input 
+                    type="email" 
+                    placeholder="Tu email"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime focus:border-transparent"
+                  >
+                </div>
+                <textarea 
+                  rows="4" 
+                  placeholder="Tu comentario..."
+                  class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-lime focus:border-transparent"
+                ></textarea>
+                <button 
+                  type="submit"
+                  class="bg-lime text-black px-6 py-3 rounded-lg font-semibold hover:bg-lime-dark transition-colors"
+                >
+                  Enviar Comentario
+                </button>
+              </div>
+            </form>
+
+            <!-- Lista de Comentarios -->
+            <div class="space-y-6">
+              <div class="flex space-x-4">
+                <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                  <span class="text-gray-600 font-semibold">JC</span>
+                </div>
+                <div class="flex-1">
+                  <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <div class="flex items-center space-x-2 mb-2">
+                      <span class="font-semibold text-gray-900">Juan Carlos</span>
+                      <span class="text-gray-500 text-sm">hace 2 horas</span>
+                    </div>
+                    <p class="text-gray-700">
+                      Qué lamentable lo que pasó. Lo importante es que los pilotos salieron ilesos. 
+                      La seguridad en estas competencias es fundamental.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex space-x-4">
+                <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                  <span class="text-gray-600 font-semibold">MR</span>
+                </div>
+                <div class="flex-1">
+                  <div class="bg-white p-4 rounded-lg shadow-sm">
+                    <div class="flex items-center space-x-2 mb-2">
+                      <span class="font-semibold text-gray-900">María Rodríguez</span>
+                      <span class="text-gray-500 text-sm">hace 4 horas</span>
+                    </div>
+                    <p class="text-gray-700">
+                      Excelente cobertura del evento. ¿Habrá investigación sobre las causas del incendio?
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <!-- Artículos Relacionados -->
+    <section class="py-12 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h3 class="text-2xl font-bold text-gray-900 mb-8">Artículos Relacionados</h3>
+          {relatedPosts.length > 0 ? (
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {relatedPosts.map((relatedPost: any) => (
+                <article class="bg-white rounded-lg shadow-md overflow-hidden hover:shadow-lg transition-shadow">
+                  <img 
+                    src="https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=400&h=200&fit=crop" 
+                    alt={relatedPost.title.rendered}
+                    class="w-full h-48 object-cover"
+                  >
+                  <div class="p-6">
+                    <h4 class="text-xl font-semibold text-gray-900 mb-2">
+                      <a href={`/articulo/${relatedPost.slug}`} class="hover:text-lime transition-colors">
+                        {relatedPost.title.rendered}
+                      </a>
+                    </h4>
+                    <div class="text-sm text-gray-500">
+                      {formatDate(relatedPost.date)}
+                    </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+          ) : (
+            <div class="text-center py-8">
+              <p class="text-gray-600">No hay artículos relacionados disponibles.</p>
+              <a 
+                href="/" 
+                class="inline-block mt-4 text-lime hover:text-lime-dark font-medium"
+              >
+                Ver todas las noticias →
+              </a>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+
+    <!-- Podcast Compacto -->
+    <div class="container mx-auto px-4 py-8">
+      <div class="max-w-4xl mx-auto">
+        <PodcastSection compact={true} />
+      </div>
+    </div>
+  </main>
+
+  <Footer />
+</Layout>
+
+<style>
+  .prose a {
+    color: #9AFF00;
+    font-weight: 600;
+  }
+  
+  .prose a:hover {
+    color: #7ACC00;
+  }
+  
+  .prose p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+  }
+  
+  .prose strong {
+    font-weight: 700;
+    color: #1f2937;
+  }
+</style>

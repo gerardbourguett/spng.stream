@@ -1,0 +1,296 @@
+---
+import { getSpotifyEpisodes, formatDuration, formatDate, cleanDescription, type SpotifyEpisode } from '../lib/spotify';
+
+// Props para configurar el componente
+export interface Props {
+  featured?: boolean;
+  compact?: boolean;
+}
+
+const { featured = false, compact = false } = Astro.props;
+
+// Obtener episodios reales de Spotify
+let episodes: SpotifyEpisode[] = [];
+try {
+  episodes = await getSpotifyEpisodes(compact ? 1 : 4);
+} catch (error) {
+  console.error('Error loading Spotify episodes:', error);
+}
+
+const latestEpisode = episodes[0];
+const recentEpisodes = episodes.slice(1);
+
+// Configuración del podcast
+const SPOTIFY_SHOW_URL = "https://open.spotify.com/show/4ugM7J5wTl1F6xsbtGyzR0";
+---
+
+{!compact && episodes.length > 0 && (
+  <section class="bg-gradient-to-br from-black via-gray-900 to-black py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+          🎙️ <span class="text-lime">SPNG Podcast</span>
+        </h2>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto">
+          Tu dosis de análisis político, noticias nacionales e internacionales, deportes y el famoso "No Somos Nada"
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Reproductor Principal -->
+        <div class="bg-gray-800 rounded-2xl p-8 shadow-2xl">
+          <div class="flex items-center space-x-4 mb-6">
+            <div class="w-16 h-16 bg-lime rounded-xl flex items-center justify-center">
+              <svg class="w-8 h-8 text-black" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z"/>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-white text-xl font-bold">Último Episodio</h3>
+              <p class="text-gray-400 text-sm">{formatDate(latestEpisode.release_date)}</p>
+            </div>
+          </div>
+
+          <h4 class="text-white text-2xl font-bold mb-3 leading-tight">
+            {latestEpisode.name}
+          </h4>
+          
+          <p class="text-gray-300 mb-6 leading-relaxed">
+            {cleanDescription(latestEpisode.description).substring(0, 200)}...
+          </p>
+
+          <!-- Controles de Audio -->
+          <div class="bg-gray-700 rounded-lg p-4 mb-6">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-white text-sm">Duración:</span>
+              <span class="text-gray-400 text-sm">{formatDuration(latestEpisode.duration_ms)}</span>
+            </div>
+            <div class="w-full bg-gray-600 rounded-full h-2 mb-4">
+              <div class="bg-lime h-2 rounded-full" style="width: 0%"></div>
+            </div>
+            
+            <!-- Preview Audio si está disponible -->
+            {latestEpisode.audio_preview_url && (
+              <audio controls class="w-full mb-4">
+                <source src={latestEpisode.audio_preview_url} type="audio/mpeg">
+                Tu navegador no soporta el elemento de audio.
+              </audio>
+            )}
+
+            <div class="flex items-center justify-center space-x-6">
+              <button class="text-gray-400 hover:text-white transition-colors" disabled>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                </svg>
+              </button>
+              <a 
+                href={latestEpisode.external_urls.spotify}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="bg-lime text-black w-12 h-12 rounded-full flex items-center justify-center hover:bg-lime-dark transition-colors"
+              >
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </a>
+              <button class="text-gray-400 hover:text-white transition-colors" disabled>
+                <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Botones de Acción -->
+          <div class="flex space-x-4">
+            <a 
+              href={SPOTIFY_SHOW_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex-1 bg-lime text-black px-6 py-3 rounded-lg font-semibold text-center hover:bg-lime-dark transition-colors"
+            >
+              Ver en Spotify
+            </a>
+            <a 
+              href={latestEpisode.external_urls.spotify}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="bg-gray-700 text-white px-6 py-3 rounded-lg hover:bg-gray-600 transition-colors"
+            >
+              🎧 Escuchar
+            </a>
+          </div>
+        </div>
+
+        <!-- Lista de Episodios Recientes -->
+        <div class="space-y-4">
+          <h3 class="text-white text-2xl font-bold mb-6">Episodios Recientes</h3>
+          {recentEpisodes.map((episode) => (
+            <div class="bg-gray-800 rounded-lg p-6 hover:bg-gray-700 transition-colors cursor-pointer">
+              <div class="flex items-center justify-between">
+                <div class="flex-1">
+                  <h4 class="text-white font-semibold mb-2">
+                    {episode.name}
+                  </h4>
+                  <p class="text-gray-400 text-sm mb-2 line-clamp-2">
+                    {cleanDescription(episode.description).substring(0, 120)}...
+                  </p>
+                  <div class="flex items-center space-x-4 text-sm text-gray-400">
+                    <span>{formatDate(episode.release_date)}</span>
+                    <span>•</span>
+                    <span>{formatDuration(episode.duration_ms)}</span>
+                    {episode.explicit && (
+                      <>
+                        <span>•</span>
+                        <span class="text-red-400">Explícito</span>
+                      </>
+                    )}
+                  </div>
+                </div>
+                <div class="ml-4 flex space-x-2">
+                  <a 
+                    href={episode.external_urls.spotify}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="w-10 h-10 bg-lime text-black rounded-full flex items-center justify-center hover:bg-lime-dark transition-colors"
+                  >
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8 5v14l11-7z"/>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          ))}
+
+          <!-- Plataformas de Podcast -->
+          <div class="bg-gray-800 rounded-lg p-6 mt-8">
+            <h4 class="text-white font-semibold mb-4">Escúchanos en:</h4>
+            <div class="grid grid-cols-2 gap-3">
+              <a 
+                href={SPOTIFY_SHOW_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex items-center space-x-2 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 transition-colors"
+              >
+                <span class="text-green-400">🎵</span>
+                <span class="text-white text-sm">Spotify</span>
+              </a>
+              <a href="#" class="flex items-center space-x-2 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 transition-colors opacity-50">
+                <span class="text-purple-400">🎧</span>
+                <span class="text-white text-sm">Apple Podcasts</span>
+              </a>
+              <a href="#" class="flex items-center space-x-2 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 transition-colors opacity-50">
+                <span class="text-orange-400">🔊</span>
+                <span class="text-white text-sm">Google Podcasts</span>
+              </a>
+              <a href="#" class="flex items-center space-x-2 bg-gray-700 p-3 rounded-lg hover:bg-gray-600 transition-colors opacity-50">
+                <span class="text-yellow-400">⚡</span>
+                <span class="text-white text-sm">RSS Feed</span>
+              </a>
+            </div>
+            <p class="text-gray-500 text-xs mt-3">
+              * Actualmente disponible principalmente en Spotify
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+)}
+
+{!compact && episodes.length === 0 && (
+  <section class="bg-gradient-to-br from-black via-gray-900 to-black py-16">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-white mb-4">
+          🎙️ <span class="text-lime">SPNG Podcast</span>
+        </h2>
+        <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+          Próximamente disponible. Mantente atento para nuestro contenido de análisis político y noticias.
+        </p>
+        <a 
+          href={SPOTIFY_SHOW_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-block bg-lime text-black px-8 py-3 rounded-lg font-semibold hover:bg-lime-dark transition-colors"
+        >
+          Síguenos en Spotify
+        </a>
+      </div>
+    </div>
+  </section>
+)}
+
+{compact && episodes.length > 0 && (
+  <div class="bg-gray-800 rounded-xl p-6">
+    <div class="flex items-center space-x-4 mb-4">
+      <div class="w-12 h-12 bg-lime rounded-lg flex items-center justify-center">
+        <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+      </div>
+      <div>
+        <h3 class="text-white font-bold text-lg">🎙️ SPNG Podcast</h3>
+        <p class="text-gray-400 text-sm">Último episodio: {formatDate(latestEpisode.release_date)}</p>
+      </div>
+    </div>
+    
+    <h4 class="text-white font-semibold mb-2">
+      {latestEpisode.name}
+    </h4>
+    
+    <p class="text-gray-300 text-sm mb-4">
+      {cleanDescription(latestEpisode.description).substring(0, 100)}...
+    </p>
+    
+    <div class="flex items-center text-gray-400 text-xs mb-4">
+      <span>{formatDuration(latestEpisode.duration_ms)}</span>
+      {latestEpisode.explicit && (
+        <>
+          <span class="mx-2">•</span>
+          <span class="text-red-400">Explícito</span>
+        </>
+      )}
+    </div>
+    
+    <div class="flex space-x-3">
+      <a 
+        href={latestEpisode.external_urls.spotify}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-lime text-black px-4 py-2 rounded-lg text-sm font-medium hover:bg-lime-dark transition-colors"
+      >
+        ▶️ Reproducir
+      </a>
+      <a 
+        href={SPOTIFY_SHOW_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="bg-gray-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-600 transition-colors"
+      >
+        Ver más
+      </a>
+    </div>
+  </div>
+)}
+
+{compact && episodes.length === 0 && (
+  <div class="bg-gray-800 rounded-xl p-6 text-center">
+    <div class="w-12 h-12 bg-lime rounded-lg flex items-center justify-center mx-auto mb-4">
+      <svg class="w-6 h-6 text-black" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+    </div>
+    <h3 class="text-white font-bold text-lg mb-2">🎙️ SPNG Podcast</h3>
+    <p class="text-gray-400 text-sm mb-4">Próximamente disponible</p>
+    <a 
+      href={SPOTIFY_SHOW_URL}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="bg-lime text-black px-4 py-2 rounded-lg text-sm font-medium hover:bg-lime-dark transition-colors"
+    >
+      Síguenos
+    </a>
+  </div>
+)}

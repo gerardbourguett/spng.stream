@@ -1,0 +1,320 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const episodes = [
+  {
+    id: 1,
+    title: "Análisis Electoral: Tendencias y Proyecciones",
+    description: "Analizamos las últimas encuestas y tendencias electorales con expertos en ciencia política. Discutimos las estrategias de campaña y las proyecciones para las próximas elecciones.",
+    duration: "45:30",
+    date: "2025-08-09",
+    audioUrl: "#",
+    topics: ["Política", "Elecciones", "Análisis"],
+    guests: ["Dr. María González - Politóloga", "Juan Pérez - Encuestador"]
+  },
+  {
+    id: 2,
+    title: "Crisis Económica: Impacto en el Mercado Laboral",
+    description: "Un análisis profundo sobre cómo la crisis económica internacional está afectando el mercado laboral nacional y las perspectivas de recuperación.",
+    duration: "38:15",
+    date: "2025-08-07",
+    audioUrl: "#",
+    topics: ["Economía", "Trabajo", "Crisis"],
+    guests: ["Dra. Ana Martínez - Economista"]
+  },
+  {
+    id: 3,
+    title: "Deportes: Análisis del Rallymobil Curicó",
+    description: "Revisamos los mejores momentos del Rallymobil Curicó, los incidentes registrados y las perspectivas para futuras competencias.",
+    duration: "42:20",
+    date: "2025-08-05",
+    audioUrl: "#",
+    topics: ["Deportes", "Rally", "Automovilismo"],
+    guests: ["Carlos Rivera - Piloto profesional"]
+  },
+  {
+    id: 4,
+    title: "Internacional: Tensiones Geopolíticas Actuales",
+    description: "Analizamos las tensiones geopolíticas actuales y su impacto en la economía y política internacional.",
+    duration: "50:45",
+    date: "2025-08-03",
+    audioUrl: "#",
+    topics: ["Internacional", "Geopolítica", "Conflictos"],
+    guests: ["Dr. Roberto Silva - Internacionalista"]
+  },
+  {
+    id: 5,
+    title: "No Somos Nada: Las Noticias Más Insólitas del Mes",
+    description: "Un repaso divertido y analítico de las noticias más extrañas e insólitas que han marcado la agenda nacional e internacional.",
+    duration: "35:10",
+    date: "2025-08-01",
+    audioUrl: "#",
+    topics: ["Humor", "Noticias Insólitas", "Entretenimiento"],
+    guests: []
+  }
+];
+
+function formatDate(dateString: string): string {
+  const date = new Date(dateString);
+  return date.toLocaleDateString('es-ES', { 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric' 
+  });
+}
+---
+
+<Layout 
+  title="SPNG Podcast - Escucha nuestro programa" 
+  description="Escucha el podcast de SPNG Media con análisis de noticias, entrevistas y contenido exclusivo"
+>
+  <Header />
+  
+  <main class="min-h-screen">
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-br from-black via-gray-900 to-black py-20">
+      <div class="container mx-auto px-4 text-center">
+        <div class="text-6xl mb-6">🎙️</div>
+        <h1 class="text-4xl md:text-6xl font-bold text-white mb-6">
+          <span class="text-lime">SPNG Podcast</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+          Tu dosis diaria de noticias y análisis. Conversaciones profundas sobre política, 
+          economía, deportes y los temas que importan.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <button class="bg-lime text-black px-8 py-4 rounded-lg font-semibold text-lg hover:bg-lime-dark transition-colors">
+            ▶️ Reproducir Último Episodio
+          </button>
+          <button class="border-2 border-lime text-lime px-8 py-4 rounded-lg font-semibold text-lg hover:bg-lime hover:text-black transition-colors">
+            📱 Suscribirse
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Reproductor Principal -->
+    <section class="py-12 bg-gray-50">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-white rounded-2xl shadow-xl p-8">
+            <div class="flex items-center space-x-6 mb-8">
+              <div class="w-24 h-24 bg-lime rounded-2xl flex items-center justify-center">
+                <svg class="w-12 h-12 text-black" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M8 5v14l11-7z"/>
+                </svg>
+              </div>
+              <div>
+                <h2 class="text-3xl font-bold text-gray-900 mb-2">Episodio Más Reciente</h2>
+                <p class="text-gray-600">{formatDate(episodes[0].date)} • {episodes[0].duration}</p>
+              </div>
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              {episodes[0].title}
+            </h3>
+            
+            <p class="text-gray-700 mb-6 leading-relaxed">
+              {episodes[0].description}
+            </p>
+
+            <!-- Controles de Audio Mejorados -->
+            <div class="bg-gray-900 rounded-xl p-6">
+              <div class="flex items-center justify-between mb-4 text-white">
+                <span class="text-sm">00:00</span>
+                <span class="text-sm">{episodes[0].duration}</span>
+              </div>
+              <div class="w-full bg-gray-700 rounded-full h-3 mb-6">
+                <div class="bg-lime h-3 rounded-full relative" style="width: 25%">
+                  <div class="absolute right-0 top-1/2 transform translate-x-1/2 -translate-y-1/2 w-5 h-5 bg-white rounded-full shadow-lg"></div>
+                </div>
+              </div>
+              <div class="flex items-center justify-center space-x-8">
+                <button class="text-gray-400 hover:text-white transition-colors">
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+                  </svg>
+                </button>
+                <button class="bg-lime text-black w-16 h-16 rounded-full flex items-center justify-center hover:bg-lime-dark transition-colors shadow-lg">
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </button>
+                <button class="text-gray-400 hover:text-white transition-colors">
+                  <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+                  </svg>
+                </button>
+              </div>
+              <div class="flex items-center justify-between mt-6">
+                <div class="flex items-center space-x-4">
+                  <button class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                    </svg>
+                  </button>
+                  <button class="text-gray-400 hover:text-white transition-colors">
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+                      <path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="flex items-center space-x-2">
+                  <span class="text-white text-sm">Velocidad:</span>
+                  <select class="bg-gray-800 text-white px-2 py-1 rounded text-sm">
+                    <option>1x</option>
+                    <option>1.25x</option>
+                    <option>1.5x</option>
+                    <option>2x</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Información del Episodio -->
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-3">Temas tratados:</h4>
+                <div class="flex flex-wrap gap-2">
+                  {episodes[0].topics.map((topic) => (
+                    <span class="bg-lime text-black px-3 py-1 rounded-full text-sm font-medium">
+                      {topic}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div>
+                <h4 class="font-semibold text-gray-900 mb-3">Invitados:</h4>
+                <ul class="space-y-1">
+                  {episodes[0].guests.map((guest) => (
+                    <li class="text-gray-700 text-sm">• {guest}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Lista de Episodios -->
+    <section class="py-12">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-3xl font-bold text-gray-900 mb-8">Todos los Episodios</h2>
+          
+          <div class="space-y-6">
+            {episodes.map((episode, index) => (
+              <div class="bg-white rounded-xl shadow-lg p-6 hover:shadow-xl transition-shadow">
+                <div class="flex items-start space-x-6">
+                  <div class="flex-shrink-0">
+                    <div class="w-16 h-16 bg-gray-200 rounded-lg flex items-center justify-center">
+                      <span class="text-gray-600 font-bold text-lg">#{episodes.length - index}</span>
+                    </div>
+                  </div>
+                  <div class="flex-1">
+                    <div class="flex items-center space-x-4 mb-2">
+                      <h3 class="text-xl font-bold text-gray-900">
+                        {episode.title}
+                      </h3>
+                      {index === 0 && (
+                        <span class="bg-red-500 text-white px-2 py-1 rounded-full text-xs font-medium">
+                          NUEVO
+                        </span>
+                      )}
+                    </div>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                      {episode.description}
+                    </p>
+                    <div class="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-4">
+                      <span>📅 {formatDate(episode.date)}</span>
+                      <span>⏱️ {episode.duration}</span>
+                      <span>👥 {episode.guests.length} invitados</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                      {episode.topics.map((topic) => (
+                        <span class="bg-gray-100 text-gray-700 px-2 py-1 rounded text-xs">
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                    <div class="flex space-x-4">
+                      <button class="flex items-center space-x-2 bg-lime text-black px-4 py-2 rounded-lg font-medium hover:bg-lime-dark transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M8 5v14l11-7z"/>
+                        </svg>
+                        <span>Reproducir</span>
+                      </button>
+                      <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2h5a1 1 0 110 2h-1v14a3 3 0 01-3 3H6a3 3 0 01-3-3V6H2a1 1 0 110-2h5zM6 6v14a1 1 0 001 1h10a1 1 0 001-1V6H6zm3-2h6V2H9v2z"/>
+                        </svg>
+                        <span>Descargar</span>
+                      </button>
+                      <button class="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                          <path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.367 2.684 3 3 0 00-5.367-2.684z"/>
+                        </svg>
+                        <span>Compartir</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Suscripción -->
+    <section class="py-16 bg-gradient-to-r from-black to-gray-900">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-bold text-white mb-4">
+          No te pierdas ningún <span class="text-lime">episodio</span>
+        </h2>
+        <p class="text-xl text-gray-300 mb-8 max-w-2xl mx-auto">
+          Suscríbete en tu plataforma favorita y recibe notificaciones de nuevos episodios
+        </p>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-2xl mx-auto mb-8">
+          <a href="#" class="bg-green-600 text-white p-4 rounded-lg hover:bg-green-700 transition-colors">
+            <div class="text-2xl mb-2">🎵</div>
+            <div class="font-semibold">Spotify</div>
+          </a>
+          <a href="#" class="bg-purple-600 text-white p-4 rounded-lg hover:bg-purple-700 transition-colors">
+            <div class="text-2xl mb-2">🎧</div>
+            <div class="font-semibold">Apple Podcasts</div>
+          </a>
+          <a href="#" class="bg-orange-600 text-white p-4 rounded-lg hover:bg-orange-700 transition-colors">
+            <div class="text-2xl mb-2">🔊</div>
+            <div class="font-semibold">Google Podcasts</div>
+          </a>
+          <a href="#" class="bg-yellow-600 text-white p-4 rounded-lg hover:bg-yellow-700 transition-colors">
+            <div class="text-2xl mb-2">⚡</div>
+            <div class="font-semibold">RSS</div>
+          </a>
+        </div>
+
+        <form class="max-w-md mx-auto flex flex-col sm:flex-row gap-4">
+          <input 
+            type="email" 
+            placeholder="Tu email para notificaciones"
+            class="flex-1 px-6 py-4 rounded-lg text-gray-900 placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-lime"
+            required
+          >
+          <button 
+            type="submit"
+            class="bg-lime text-black px-8 py-4 rounded-lg font-semibold hover:bg-lime-dark transition-colors"
+          >
+            Suscribirse
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <Footer />
+</Layout>

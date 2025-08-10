@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+:root {
+  --lime-green: #9aff00;
+  --dark-black: #000000;
+  --lime-green-dark: #7acc00;
+  --gray-light: #f8f9fa;
+}
+
+@layer base {
+  body {
+    font-family: "Inter", system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer utilities {
+  .text-lime {
+    color: var(--lime-green);
+  }
+
+  .bg-lime {
+    background-color: var(--lime-green);
+  }
+
+  .border-lime {
+    border-color: var(--lime-green);
+  }
+
+  .hover\:bg-lime-dark:hover {
+    background-color: var(--lime-green-dark);
+  }
+
+  .text-shadow {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .gradient-lime {
+    background: linear-gradient(
+      135deg,
+      var(--lime-green) 0%,
+      var(--lime-green-dark) 100%
+    );
+  }
+}
+
+/* Animaciones */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.6s ease-out;
+}
+
+/* Responsive text */
+@media (max-width: 768px) {
+  .responsive-text {
+    font-size: 0.875rem;
+  }
+}
+
+/* Hover effects */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}

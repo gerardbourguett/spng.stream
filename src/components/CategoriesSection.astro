@@ -1,0 +1,94 @@
+---
+const categories = [
+  {
+    name: 'Nacional',
+    slug: 'nacional',
+    icon: '🏛️',
+    description: 'Noticias del ámbito nacional',
+    color: 'bg-blue-500'
+  },
+  {
+    name: 'Internacional',
+    slug: 'internacional', 
+    icon: '🌍',
+    description: 'Actualidad mundial',
+    color: 'bg-green-500'
+  },
+  {
+    name: 'Deportes',
+    slug: 'deportes',
+    icon: '⚽',
+    description: 'Todo sobre deportes',
+    color: 'bg-orange-500'
+  },
+  {
+    name: 'No Somos Nada',
+    slug: 'no-somos-nada',
+    icon: '🤪',
+    description: 'Noticias insólitas y curiosas',
+    color: 'bg-purple-500'
+  },
+  {
+    name: 'Calendario Electoral',
+    slug: 'calendario-electoral',
+    icon: '🗳️',
+    description: 'Seguimiento electoral',
+    color: 'bg-red-500'
+  },
+  {
+    name: 'Opinión',
+    slug: 'opinion',
+    icon: '💭',
+    description: 'Análisis y opinión',
+    color: 'bg-indigo-500'
+  }
+];
+---
+
+<section class="py-12 bg-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
+        Explora por <span class="text-lime">Categorías</span>
+      </h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Encuentra las noticias que más te interesan organizadas por temas
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {categories.map((category) => (
+        <a 
+          href={`/categoria/${category.slug}`}
+          class="card-hover bg-white border-2 border-gray-100 rounded-xl p-6 text-center hover:border-lime transition-all duration-300 group"
+        >
+          <div class="text-4xl mb-4">{category.icon}</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-lime transition-colors">
+            {category.name}
+          </h3>
+          <p class="text-gray-600 text-sm mb-4">
+            {category.description}
+          </p>
+          <div class="flex items-center justify-center">
+            <span class="text-lime text-sm font-medium group-hover:underline">
+              Ver noticias →
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+
+    <!-- Botón para ver todas las categorías -->
+    <div class="text-center mt-12">
+      <a 
+        href="/categorias" 
+        class="inline-flex items-center space-x-2 bg-lime text-black px-8 py-3 rounded-lg font-semibold hover:bg-lime-dark transition-colors"
+      >
+        <span>Ver todas las categorías</span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
